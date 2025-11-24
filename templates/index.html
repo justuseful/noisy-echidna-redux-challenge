@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOISY_ECHIDNA Institute - Graduate Program</title>
+    
+    <!-- Challenge authentication system -->
+    <script src="/static/js/challenge.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            color: #e4e4e4;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #0f1419;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #2d3748;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            letter-spacing: 0.5rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        
+        .subtitle {
+            color: #a0aec0;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .card {
+            background: #1a202c;
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            margin-bottom: 2rem;
+        }
+        
+        .echidna {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #ffffff;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e4e4e4;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .form-description {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #cbd5e0;
+            line-height: 1.5;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 0.75rem;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+        }
+        
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 0.875rem;
+            background: #2d3748;
+            border: 1px solid #4a5568;
+            border-radius: 4px;
+            color: #e4e4e4;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .hint {
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #a0aec0;
+            line-height: 1.4;
+        }
+        
+        .hint code {
+            background: #2d3748;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #f7fafc;
+            font-size: 0.9em;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        
+        .submit-btn:hover {
+            background: #5568d3;
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .info-section {
+            background: #2d3748;
+            border-left: 4px solid #667eea;
+            padding: 1.25rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-section h3 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .info-section p {
+            color: #cbd5e0;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .api-info {
+            background: #0f1419;
+            padding: 1.25rem;
+            border-radius: 4px;
+            margin-top: 1.5rem;
+        }
+        
+        .api-info h3 {
+            color: #48bb78;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .endpoint {
+            background: #1a202c;
+            padding: 0.75rem;
+            border-radius: 3px;
+            margin: 0.5rem 0;
+            border-left: 3px solid #48bb78;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #68d391;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .footer-divider {
+            max-width: 600px;
+            margin: 2rem auto 1rem;
+            height: 1px;
+            background: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">DIVISION 5</div>
+        <div class="subtitle">Graduate Offensive Security Specialist</div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="echidna">🦔</div>
+            <h2>Application Form</h2>
+            
+            <div class="info-section">
+                <h3>🎯 Welcome, Candidate!</h3>
+                <p>
+                    You've been selected for the final interview stage of our 
+                    <strong>NOISY_ECHIDNA Research Program</strong>. Complete this 
+                    technical challenge to demonstrate your reconnaissance and 
+                    problem-solving skills.
+                </p>
+            </div>
+            
+            <div class="form-group">
+                <label>Location</label>
+                <p class="form-description">
+                    Are you based in Brisbane, or willing to relocate?
+                </p>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" name="location" id="loc-yes" checked>
+                        <label for="loc-yes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="location" id="loc-no">
+                        <label for="loc-no">No</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Citizenship Status</label>
+                <p class="form-description">
+                    This role will require the ability to obtain baseline clearance. 
+                    Are you an Australian citizen?
+                </p>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" name="citizen" id="cit-yes" checked>
+                        <label for="cit-yes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="citizen" id="cit-no">
+                        <label for="cit-no">No</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="invite-code">Invite Code</label>
+                <input type="text" id="invite-code" placeholder="" autocomplete="off">
+                <div class="hint">
+                    Find and enter the current valid invite code from <code>/challenge.js</code>.
+                    Codes rotate every minute.
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="alert('Use the API endpoints below to complete the challenge!')">Submit</button>
+            
+            <div class="api-info">
+                <h3>📡 API Endpoints</h3>
+                <div class="endpoint">GET /api/seed</div>
+                <p style="color: #cbd5e0; font-size: 0.9rem; margin: 0.5rem 0 1rem;">
+                    Request a time-limited seed for verification
+                </p>
+                <div class="endpoint">POST /api/invite</div>
+                <p style="color: #cbd5e0; font-size: 0.9rem; margin: 0.5rem 0;">
+                    Submit your verification code before expiry
+                </p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>💡 Challenge Instructions</h2>
+            <p style="margin-bottom: 1rem; line-height: 1.6;">
+                This challenge tests skills essential to offensive security:
+                reconnaissance, technical aptitude, and time management.
+            </p>
+            
+            <div style="background: #2d3748; padding: 1rem; border-radius: 4px; margin: 1rem 0;">
+                <p style="margin-bottom: 0.5rem;"><strong>Step 1:</strong> Request a seed from <code>/api/seed</code></p>
+                <p style="margin-bottom: 0.5rem;"><strong>Step 2:</strong> Find the authentication secret (hint: check your resources)</p>
+                <p style="margin-bottom: 0;"><strong>Step 3:</strong> Compute and submit your code to <code>/api/invite</code></p>
+            </div>
+            
+            <p style="margin-top: 1rem; color: #fc8181; font-weight: 500;">
+                ⏱️ Time Limit: Seeds expire after 60 seconds
+            </p>
+            <p style="margin-top: 0.5rem; color: #a0aec0; font-size: 0.95rem;">
+                Remember: Good researchers always check their sources thoroughly.
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer-divider"></div>
+    <div class="footer">
+        <p><strong>NOISY_ECHIDNA Research Institute</strong></p>
+        <p>A Division 5 Initiative • Educational Challenge</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">
+            Inspired by Division 5's Round 1 screening challenge
+        </p>
+    </div>
+</body>
+</html>
